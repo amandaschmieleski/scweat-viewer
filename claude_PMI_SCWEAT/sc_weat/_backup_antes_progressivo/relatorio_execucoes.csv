@@ -1,0 +1,3 @@
+﻿csv_origem,modelo,estrategia,conjunto_atributos,status,erro,segundos,corpus_base,substituicao_alvos
+merged_df__com_substituicao,word2vec,1,todos,ok,,3879.68,merged_df,com_substituicao
+merged_df__com_substituicao,word2vec,2,todos,ok,,3036.32,merged_df,com_substituicao

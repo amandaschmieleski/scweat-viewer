@@ -1,0 +1,24 @@
+# Estratégia: ignorar tudo e liberar apenas o que deve ser versionado.
+
+# 1) Ignora todos os arquivos
+*
+
+# 2) Permite entrar em qualquer pasta (necessário para achar os arquivos liberados abaixo)
+!*/
+
+# 3) Tipos de arquivo permitidos
+!*.csv
+!*.xlsx
+!*.txt
+!*.py
+
+# 4) A pasta output/ é versionada por inteiro (app Streamlit, HTML, .bat etc.)
+!output/**
+
+# 5) O próprio .gitignore
+!.gitignore
+
+# 6) Exceções: arquivos temporários/pesados mesmo sendo .txt/.csv
+#    _glove_work contém corpus tokenizado e vetores GloVe (~90 MB cada; GitHub limita a 100 MB)
+claude_PMI_SCWEAT/sc_weat/_glove_work/
+__pycache__/

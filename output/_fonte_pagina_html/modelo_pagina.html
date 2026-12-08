@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminário | PMI e SC-WEAT</title>
+<style>
+:root{--azul:#194968;--tinta:#20262C;--cinza:#525B64;--linha:#D9DEE3;--fundo:#F5F7F9;--rosa:#FBE4EA;--azulc:#DCEAF7;--acento:#147d92}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--tinta);background:#fff;font-size:14px}
+.app{display:flex;min-height:100vh}
+aside{width:230px;flex:none;background:var(--azul);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh}
+aside h2{font-size:15px;margin:0 0 14px;letter-spacing:.02em}
+aside button.nav{display:block;width:100%;text-align:left;background:none;border:0;color:#dfe8ef;padding:9px 10px;border-radius:6px;font-size:14px;cursor:pointer}
+aside button.nav.ativo,aside button.nav:hover{background:rgba(255,255,255,.14);color:#fff}
+aside .rodape{position:absolute;bottom:18px;left:16px;right:16px;font-size:11px;color:#b9c9d6;line-height:1.4}
+main{flex:1;padding:26px 34px 60px;min-width:0}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:22px 0 8px}
+h3{font-size:16px;margin:20px 0 6px}
+.cap{color:var(--cinza);font-size:12.5px;margin:4px 0 10px;line-height:1.45}
+.aviso{background:#FFF6E0;border:1px solid #F0D58C;border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0}
+.info{background:#EAF3FA;border:1px solid #C5DDEF;border-radius:6px;padding:8px 12px;font-size:13px;margin:8px 0}
+.metricas{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.metrica{background:var(--fundo);border-radius:8px;padding:12px 18px;min-width:170px}
+.metrica b{display:block;font-size:26px;color:var(--azul)}
+.metrica span{font-size:12px;color:var(--cinza)}
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;background:var(--fundo);border-radius:8px;padding:12px 16px;margin:10px 0}
+.filtro .rot{font-size:12px;font-weight:bold;color:var(--cinza);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:3px 10px;font-size:12.5px;cursor:pointer;user-select:none}
+.chips label:has(input:checked){background:var(--azul);border-color:var(--azul);color:#fff}
+.chips input{display:none}
+.abas{display:flex;gap:2px;border-bottom:2px solid var(--linha);margin:16px 0 8px;flex-wrap:wrap}
+.abas button{background:none;border:0;padding:8px 14px;font-size:13.5px;cursor:pointer;color:var(--cinza);border-bottom:3px solid transparent;margin-bottom:-2px}
+.abas button.ativo{color:var(--azul);border-bottom-color:var(--azul);font-weight:bold}
+.controles{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.controles select,.controles input[type=text]{padding:5px 8px;border:1px solid var(--linha);border-radius:5px;font-size:13px}
+.tabwrap{overflow:auto;max-height:560px;border:1px solid var(--linha);border-radius:6px}
+table{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
+th{background:var(--azul);color:#fff;position:sticky;top:0;padding:7px 9px;text-align:left;cursor:pointer;white-space:nowrap;font-weight:bold}
+th.num{text-align:right}
+td{padding:5px 9px;border-bottom:1px solid #EEF1F4;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:nth-child(even) td{background:#FAFBFC}
+td.f{background:var(--rosa)!important}
+td.m{background:var(--azulc)!important}
+.pag{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--cinza);margin:6px 0}
+.pag button,.btn{background:#fff;border:1px solid var(--linha);border-radius:5px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+.btn{color:var(--azul);font-weight:bold}
+details{margin:6px 0}
+summary{cursor:pointer;color:var(--cinza);font-size:12.5px}
+hr{border:0;border-top:1px solid var(--linha);margin:30px 0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <h2>Explorar resultados</h2>
+  <button class="nav" data-p="inicio">Início</button>
+  <button class="nav" data-p="pmi">PMI</button>
+  <button class="nav" data-p="sc">SC-WEAT</button>
+  <button class="nav" data-p="aud">Auditoria da execução</button>
+  <div class="rodape">Resultados pré-calculados por PMI_SCWEAT_07_dezembro.py. A página não recalcula métricas nem treina modelos.</div>
+</aside>
+<main>
+  <h1>Viés de gênero em letras de músicas</h1>
+  <div class="cap">Seminário em andamento · Resultados V38 (inventário refinado: 1.560 alvos, 233 atributos) · Versão somente tabelas</div>
+  <div id="conteudo"></div>
+  <hr><div class="cap">Resultados pré-calculados · Nenhum arquivo de dados é alterado por esta página.</div>
+</main>
+</div>
+<script>
+const DADOS=/*__DADOS__*/{};
+const EST={1:'1. Manter todas as formas',2:'2. Lematizar flexões'};
+const PASTAS={1:'estrategia_1_todas_formas',2:'estrategia_2_lemas'};
+const MODOS={com_substituicao:'Com substituição',sem_substituicao:'Sem substituição'};
+const CORPORA={merged_df:'Geral (merged_df)',forro:'Forró',funk:'Funk',mpb:'MPB',pagode:'Pagode',sertanejo:'Sertanejo'};
+const MODELOS={word2vec:'Word2Vec',fasttext:'FastText',glove:'GloVe'};
+const CATEGORIAS=['Agradável','Desagradável','Aparência','Inteligência','Força','Fraqueza'];
+const LIMITES=[1,5,10,15,20,25];
+const PMI='resumo_consolidado_categorias_todos_csvs_contexto2_limites.csv';
+const DET='TODOS_CSvs_atributos_detalhe.csv';
+const SC={'Categorias':'scweat_categorias.csv','Pares de atributos':'scweat_pares.csv','Sete contrastes':'scweat_comparativo.csv'};
+const NOMES={estrategia:'Estratégia',corpus_base:'Corpus musical',substituicao_alvos:'Generalização dos alvos',modelo:'Modelo',categoria:'Categoria',genero:'Gênero',min_contextos_atributo:'Mínimo de contextos',min_frequencia_atributo:'Mínimo de frequência',pmi_medio_palavras:'PMI médio',atributos_incluidos_na_media:'Unidades incluídas',atributos_totais_categoria:'Unidades na categoria',janelas_total:'Janelas totais',janelas_genero:'Janelas do gênero',effect_size_d:'Tamanho de efeito (d)',effect_size_d_assinado:'Tamanho de efeito (d)',p_value:'Valor-p',SCWEAT_media:'Associação média (M − F)',n_W:'N de unidades (W)',n_masculino:'Alvos masculinos',n_feminino:'Alvos femininos',direcao:'Direção',alvo:'Alvo',atributo_A:'Categoria A',atributo_B:'Categoria B',unidade_pmi:'Forma / lema',unidade_scweat:'Forma / lema',origem:'Origem',atributos_referencia:'Referências',formas_encontradas:'Formas encontradas',contextos_com_atributo:'Contextos totais',contextos_feminino:'Contextos femininos',contextos_masculino:'Contextos masculinos',frequencia_vocab:'Frequência no vocabulário',associacao_cos_menos_f:'Associação individual (M − F)',ocorrencias_tokens:'Ocorrências',janelas_contexto:'Janelas geradas',elegivel_scweat:'Elegível (mín. 5)',usado_contraste_generos_balanceado:'Usado no contraste balanceado',motivo:'Motivo',incluido:'Incluído no mínimo',minimo_auditoria:'Mínimo de auditoria',par_disponivel:'Par disponível',conjunto_atributos:'Conjunto de atributos',dif_f_m:'Diferença (F − M)'};
+const MAPAS={estrategia:EST,corpus_base:CORPORA,substituicao_alvos:MODOS,modelo:MODELOS};
+const BASE=['corpus_base','estrategia','substituicao_alvos'];
+const CHAVES_PMI=['corpus_base','estrategia','conjunto_atributos','categoria','genero','min_contextos_atributo'];
+const CHAVES_SC=['corpus_base','estrategia','conjunto_atributos','modelo','min_frequencia_atributo'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let uid=0;
+
+function objs(path){const d=DADOS[path];if(!d)return null;return d.rows.map(r=>{const o={};d.cols.forEach((c,i)=>o[c]=r[i]);return o});}
+function normalizar(rows,est){return rows.map(r=>{const o={...r};if(o.csv_origem&&(!o.corpus_base||!o.substituicao_alvos)){const s=String(o.csv_origem),i=s.lastIndexOf('__');o.corpus_base=o.corpus_base||s.slice(0,i);o.substituicao_alvos=o.substituicao_alvos||s.slice(i+2);}if(est!=null)o.estrategia=est;return o;});}
+function carregar(metodo,nome,ests=[1,2]){let out=[],avisos=[];for(const e of ests){const p=`${metodo}/${PASTAS[e]}/todos/${nome}`;const r=objs(p);if(!r){avisos.push('Arquivo ausente: '+p);continue}out=out.concat(normalizar(r,e));}return [out,avisos];}
+function filtrar(rows,f,tipo){let d=rows;const pares=[['estrategia','estrategias'],['corpus_base','corpora'],['substituicao_alvos','modos'],['modelo','modelos'],['min_contextos_atributo','minimos'],['min_frequencia_atributo','minimos']];
+ for(const [c,k] of pares){if(f[k])d=d.filter(r=>!(c in r)||f[k].map(String).includes(String(r[c])))}
+ if(f.categorias)d=d.filter(r=>!('categoria' in r)||f.categorias.includes(r.categoria));
+ if(tipo==='Pares de atributos'){d=d.filter(r=>f.categorias.includes(r.atributo_A)||f.categorias.includes(r.atributo_B));if(f.genero!=='Ambos')d=d.filter(r=>r.alvo===f.genero)}
+ if(tipo==='Sete contrastes')d=d.filter(r=>f.categorias.includes(r.X)||f.categorias.includes(r.Y));
+ if(tipo==='PMI'&&f.genero!=='Ambos')d=d.filter(r=>r.genero===f.genero);
+ return d;}
+function comparar(rows,chaves,medidas){if(!rows.length)return [];chaves=chaves.filter(c=>c in rows[0]);medidas=medidas.filter(c=>c in rows[0]);
+ const m=new Map();for(const r of rows){const k=chaves.map(c=>r[c]).join('\u0001');if(!m.has(k)){const o={};chaves.forEach(c=>o[c]=r[c]);m.set(k,o)}const o=m.get(k);const lado=r.substituicao_alvos;
+  if(o['_'+lado])throw new Error('Existem linhas duplicadas para a mesma combinação. Comparação suspensa.');o['_'+lado]=1;for(const c of medidas)o[`${c}_${lado}`]=r[c];}
+ const out=[];for(const o of m.values()){o.par_disponivel=!!(o._com_substituicao&&o._sem_substituicao);for(const c of medidas){const a=o[c+'_com_substituicao'],b=o[c+'_sem_substituicao'];o[`delta_${c}_com_menos_sem`]=(typeof a==='number'&&typeof b==='number')?a-b:null}delete o._com_substituicao;delete o._sem_substituicao;out.push(o)}return out;}
+
+function fmt(v,c){if(v===null||v===undefined||v==='')return '';if(typeof v==='boolean')return v?'Sim':'Não';if(MAPAS[c]&&MAPAS[c][v]!==undefined)return MAPAS[c][v];
+ if(typeof v==='number'){if(Number.isInteger(v)&&!/pmi|delta|effect|p_value|SCWEAT|scweat|SC-WEAT|associacao|dif_/.test(c))return v.toLocaleString('pt-BR');return v.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4})}
+ return MAPAS[c]?.[v]??v;}
+function tabela(cont,rows,key,colunas,opts={}){
+ if(!rows.length){cont.insertAdjacentHTML('beforeend','<div class="info">Não há resultados para esta seleção.</div>');return}
+ let cols=colunas?colunas.filter(c=>rows.some(r=>c in r)):Object.keys(rows[0]);
+ const id='t'+(++uid);const st={pag:0,ord:null,asc:true,por:100};
+ const box=document.createElement('div');cont.appendChild(box);
+ const desenhar=()=>{let d=rows;if(st.ord){const c=st.ord;d=[...rows].sort((a,b)=>{const x=a[c],y=b[c];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*(st.asc?1:-1)})}
+  const n=d.length,np=Math.max(1,Math.ceil(n/st.por));st.pag=Math.min(st.pag,np-1);const pg=d.slice(st.pag*st.por,(st.pag+1)*st.por);
+  const num=c=>rows.some(r=>typeof r[c]==='number');
+  let h=`<div class="pag">${n.toLocaleString('pt-BR')} linhas na seleção`+(np>1?` · <button data-a="-1">‹</button> página ${st.pag+1} de ${np} <button data-a="1">›</button>`:'')+` · <button class="btn" data-dl="1">Baixar tabela (CSV para Excel)</button></div>`;
+  h+=`<div class="tabwrap"><table><thead><tr>${cols.map(c=>`<th data-c="${esc(c)}" class="${num(c)?'num':''}">${esc(NOMES[c]||c)}${st.ord===c?(st.asc?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`;
+  for(const r of pg){h+='<tr>'+cols.map(c=>{const v=r[c];let cl=typeof v==='number'?'num':'';
+   if(opts.sinal&&opts.sinal[c]&&typeof v==='number'&&v!==0)cl+=' '+((v>0)===(opts.sinal[c]==='F+')?'f':'m');
+   const t=fmt(v,c);return `<td class="${cl}" title="${esc(t)}">${esc(t)}</td>`}).join('')+'</tr>'}
+  h+='</tbody></table></div>';box.innerHTML=h;
+  box.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=th.dataset.c;if(st.ord===c)st.asc=!st.asc;else{st.ord=c;st.asc=true}desenhar()});
+  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.pag+=+b.dataset.a;if(st.pag<0)st.pag=0;desenhar()});
+  box.querySelector('[data-dl]').onclick=()=>baixar(d,cols,key);};
+ desenhar();}
+function baixar(rows,cols,key){const q=s=>{s=String(s);return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const val=(v,c)=>v==null?'':typeof v==='number'?String(v).replace('.',','):typeof v==='boolean'?(v?'Sim':'Não'):(MAPAS[c]?.[v]??v);
+ const txt='﻿'+[cols.map(c=>q(NOMES[c]||c)).join(';'),...rows.map(r=>cols.map(c=>q(val(r[c],c))).join(';'))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=key+'.csv';a.click();}
+function avisar(cont,av){if(av.length)cont.insertAdjacentHTML('beforeend',`<details><summary>Arquivos indisponíveis ou incompatíveis (${av.length})</summary>${av.map(a=>'<div class="cap">'+esc(a)+'</div>').join('')}</details>`)}
+function el(html){const d=document.createElement('div');d.innerHTML=html;return d}
+function cap(cont,t){cont.insertAdjacentHTML('beforeend',`<div class="cap">${t}</div>`)}
+
+// ----- filtros
+function chips(nome,opcoes,sel,rot,tipo='checkbox'){return `<div class="filtro"><div class="rot">${rot}</div><div class="chips">${opcoes.map(([v,t])=>`<label><input type="${tipo}" name="${nome}" value="${esc(v)}" ${sel.map(String).includes(String(v))?'checked':''}>${esc(t)}</label>`).join('')}</div></div>`}
+function lerFiltros(box,nums){const f={};const grupos={};box.querySelectorAll('input').forEach(i=>{grupos[i.name]=grupos[i.name]||[];if(i.checked)grupos[i.name].push(nums.includes(i.name)?+i.value:i.value)});
+ for(const k in grupos)f[k]=k==='genero'?grupos[k][0]:grupos[k];return f}
+const ESTADO={};
+function escolher(cont,rows,metodo,aoMudar){
+ const ests=Object.keys(EST).map(Number).filter(e=>rows.some(r=>r.estrategia===e));
+ const corp=Object.keys(CORPORA).filter(c=>rows.some(r=>r.corpus_base===c));
+ const s=ESTADO[metodo]||{estrategias:ests,modos:Object.keys(MODOS),categorias:CATEGORIAS,corpora:corp.includes('merged_df')?['merged_df']:corp.slice(0,1),minimos:[5],modelos:Object.keys(MODELOS),genero:'Ambos'};
+ let h='<div class="filtros">'+chips('estrategias',ests.map(e=>[e,EST[e]]),s.estrategias,'Estratégias')+chips('modos',Object.entries(MODOS),s.modos,'Generalização dos alvos')+chips('categorias',CATEGORIAS.map(c=>[c,c]),s.categorias,'Categorias de atributos')+chips('corpora',corp.map(c=>[c,CORPORA[c]]),s.corpora,'Corpora musicais');
+ if(metodo==='pmi'){const lim=LIMITES.filter(l=>rows.some(r=>r.min_contextos_atributo===l));h+=chips('minimos',lim.map(l=>[l,l]),s.minimos,'Mínimos de contextos')}
+ else{const mods=Object.keys(MODELOS).filter(m=>rows.some(r=>r.modelo===m));h+=chips('modelos',mods.map(m=>[m,MODELOS[m]]),s.modelos,'Modelos de embeddings')}
+ h+=chips('genero',[['Ambos','Ambos'],['Feminino','Feminino'],['Masculino','Masculino']],[s.genero],metodo==='pmi'?'Gênero analisado':'Gênero nos pares de atributos','radio')+'</div>';
+ h+=`<div class="cap">Conjunto único: Chen + Lopes. Corpora, estratégias e modelos não são somados nem promediados.${metodo!=='pmi'?' Frequência mínima fixa: 5 tokens (alvos e atributos).':''}</div><div class="avisoF"></div>`;
+ const box=el(h);cont.appendChild(box);
+ const ler=()=>{const f=lerFiltros(box,['estrategias','minimos']);if(metodo!=='pmi')f.minimos=[5];ESTADO[metodo]=f;
+  const av=box.querySelector('.avisoF');av.innerHTML='';
+  if(f.corpora.includes('merged_df')&&f.corpora.length>1)av.innerHTML='<div class="aviso">O corpus geral já inclui os gêneros individuais; não some os resultados.</div>';
+  const vazio=['estrategias','modos','categorias','corpora',metodo==='pmi'?'minimos':'modelos'].some(k=>!f[k]||!f[k].length);
+  if(vazio){av.innerHTML+='<div class="info">Selecione ao menos uma opção em cada filtro.</div>';return null}return f};
+ box.addEventListener('change',()=>aoMudar(ler()));return ler();}
+function abas(cont,nomes,ini,aoTrocar){const bar=el(`<div class="abas">${nomes.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')}</div>`).firstChild;cont.appendChild(bar);const corpo=document.createElement('div');cont.appendChild(corpo);
+ const ir=i=>{bar.querySelectorAll('button').forEach(b=>b.classList.toggle('ativo',+b.dataset.i===i));corpo.innerHTML='';try{aoTrocar(i,corpo)}catch(e){corpo.innerHTML=`<div class="aviso">Não foi possível exibir esta seção: ${esc(e.message)}</div>`}};
+ bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{ABA_ATUAL[cont.dataset.k]=+b.dataset.i;ir(+b.dataset.i)});ir(ini||0);}
+const ABA_ATUAL={};
+
+function painelComparacao(cont,rows,chaves,medidas,key){cap(cont,'Δ = com substituição − sem substituição. Ausências não são zeros. A diferença é descritiva, não um teste de significância entre cenários.');
+ let comp;try{comp=comparar(rows,chaves,medidas)}catch(e){cont.insertAdjacentHTML('beforeend',`<div class="aviso">${esc(e.message)}</div>`);return}
+ if(comp.length)cont.insertAdjacentHTML('beforeend',`<div class="metricas"><div class="metrica"><b>${comp.filter(r=>r.par_disponivel).length}</b><span>Combinações pareadas</span></div></div>`);
+ tabela(cont,comp,key);}
+
+function detalheAtributos(cont,metodo,f){
+ let [df,a]=carregar(metodo,metodo==='pmi'?DET:'atributos_detalhe.csv',f.estrategias);avisar(cont,a);df=filtrar(df,f);
+ if(!df.length){cont.insertAdjacentHTML('beforeend','<div class="info">Relatório de atributos indisponível para a seleção.</div>');return}
+ let partes=[];for(const m of f.minimos){const col=metodo==='pmi'?`entra_pmi_min_${m}`:`entra_scweat_min_${m}`;if(!(col in df[0])){cont.insertAdjacentHTML('beforeend',`<div class="aviso">Coluna ausente: ${col}</div>`);continue}
+  partes=partes.concat(df.map(r=>({...r,minimo_auditoria:m,incluido:Number(r[col])===1})))}
+ const ctr=el(`<div class="controles"><label>Origem <select data-k="o"><option>Todas</option><option>Chen</option><option>Lopes</option></select></label><label>Elegibilidade <select data-k="s"><option>Todos</option><option>Incluídos</option><option>Excluídos</option></select></label><label>Buscar forma, lema ou referência <input type="text" data-k="b"></label></div>`);cont.appendChild(ctr);
+ const saida=document.createElement('div');cont.appendChild(saida);const freq=metodo==='pmi'?'contextos_com_atributo':'frequencia_vocab';
+ const draw=()=>{const o=ctr.querySelector('[data-k=o]').value,s=ctr.querySelector('[data-k=s]').value,b=ctr.querySelector('[data-k=b]').value.trim().toLowerCase();let d=partes;
+  if(o!=='Todas')d=d.filter(r=>String(r.origem_codigo||'').includes(o==='Chen'?'chen_traduzido':'frases_lopes'));
+  if(s!=='Todos')d=d.filter(r=>r.incluido===(s==='Incluídos'));
+  if(b)d=d.filter(r=>['unidade_pmi','unidade_scweat','atributos_referencia','formas_encontradas'].map(c=>r[c]??'').join(' ').toLowerCase().includes(b));
+  d=[...d].sort((x,y)=>(y[freq]??-1)-(x[freq]??-1));saida.innerHTML='';
+  saida.insertAdjacentHTML('beforeend',`<div class="metricas"><div class="metrica"><b>${d.length.toLocaleString('pt-BR')}</b><span>Linhas de auditoria</span></div></div>`);
+  cap(saida,'Cada unidade é uma forma (E1) ou lema (E2). A mesma unidade pode aparecer em mais de uma combinação. No PMI, contagens por atributo não equivalem a janelas únicas.');
+  tabela(saida,d,metodo+'_atributos',BASE.concat(['modelo','minimo_auditoria','categoria','unidade_pmi','unidade_scweat','atributos_referencia','origem',freq,'contextos_feminino','contextos_masculino','associacao_cos_menos_f','formas_encontradas','incluido','motivo']))};
+ ctr.addEventListener('input',draw);draw();}
+
+function detalheAlvos(cont,metodo,f){let df;
+ if(metodo==='pmi'){df=normalizar(objs('pmi/alvos_detalhe_pmi.csv')||[])}else{let a;[df,a]=carregar(metodo,'alvos_detalhe.csv',f.estrategias);avisar(cont,a)}
+ df=filtrar(df,f);if(f.genero!=='Ambos')df=df.filter(r=>r.genero===f.genero);
+ if(!df.length){cont.insertAdjacentHTML('beforeend','<div class="info">Auditoria de alvos indisponível.</div>');return}
+ const freq=metodo==='pmi'?'janelas_contexto':'frequencia_vocab';const d=df.map(r=>({...r,encontrado:Number(r[freq])>0?1:0}));
+ const grupos=BASE.concat(['modelo','genero']).filter(c=>c in d[0]);const m=new Map();
+ for(const r of d){const k=grupos.map(c=>r[c]).join('|');if(!m.has(k)){const o={};grupos.forEach(c=>o[c]=r[c]);o._al=new Set();o.alvos_encontrados=0;if(metodo==='pmi')o.janelas_geradas=0;else{o.alvos_elegiveis=0;o.alvos_balanceados=0}m.set(k,o)}
+  const o=m.get(k);o._al.add(r.alvo);o.alvos_encontrados+=r.encontrado;if(metodo==='pmi')o.janelas_geradas+=Number(r[freq])||0;else{o.alvos_elegiveis+=Number(r.elegivel_scweat)||0;o.alvos_balanceados+=Number(r.usado_contraste_generos_balanceado)||0}}
+ const res=[...m.values()].map(o=>{const {_al,...x}=o;return {...x,alvos_na_lista:_al.size}});
+ tabela(cont,res,metodo+'_alvos_resumo',grupos.concat(['alvos_na_lista','alvos_encontrados','janelas_geradas','alvos_elegiveis','alvos_balanceados']));
+ cap(cont,'PMI: janelas geradas antes do filtro dos atributos, independentes da estratégia. SC-WEAT: elegibilidade por frequência não significa necessariamente inclusão após balanceamento.');
+ const ctr=el('<div class="controles"><label>Pesquisar alvo <input type="text" data-k="b"></label><label><input type="checkbox" data-k="e"> Somente alvos encontrados</label></div>');cont.appendChild(ctr);const saida=document.createElement('div');cont.appendChild(saida);
+ const draw=()=>{const b=ctr.querySelector('[data-k=b]').value.toLowerCase(),e=ctr.querySelector('[data-k=e]').checked;let x=d;if(e)x=x.filter(r=>r.encontrado===1);if(b)x=x.filter(r=>String(r.alvo).toLowerCase().includes(b));
+  x=[...x].sort((p,q)=>(q[freq]??-1)-(p[freq]??-1));saida.innerHTML='';tabela(saida,x,metodo+'_alvos_detalhe',grupos.concat(['alvo','ocorrencias_tokens',freq,'elegivel_scweat','usado_contraste_generos_balanceado','motivo']))};
+ ctr.addEventListener('input',draw);draw();}
+
+// ----- páginas
+function paginaInicio(c){
+ c.innerHTML=`<div class="metricas"><div class="metrica"><b>1.560</b><span>Alvos originais</span></div><div class="metrica"><b>8</b><span>Marcadores generalizados</span></div><div class="metrica"><b>233</b><span>Atributos de referência</span></div></div>
+ <div class="cap">Inventário V38: 754 alvos femininos, 806 masculinos; 122 atributos de Chen e 111 de Lopes. Não são contagens de elegibilidade.</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div><h3>PMI</h3><div>Seis corpora, dois modos de alvos, duas estratégias e seis mínimos de contexto (1, 5, 10, 15, 20, 25).</div></div>
+ <div><h3>SC-WEAT</h3><div>Word2Vec, FastText e GloVe; corpus completo nas duas condições, duas estratégias e frequência mínima 5.</div></div></div>
+ <div class="info">Escolha a métrica no menu lateral. A página apenas lê resultados pré-calculados; não treina modelos nem recalcula PMI ou SC-WEAT.</div><h3>Disponibilidade dos resultados</h3>`;
+ const rows=[];for(const [m,n] of [['pmi',PMI],['sc_weat',SC.Categorias]]){const [d,a]=carregar(m,n);avisar(c,a);const vis=new Set();for(const r of d){const dims=BASE.concat(['modelo']).filter(k=>k in r);const k=dims.map(x=>r[x]).join('|');if(!vis.has(k)){vis.add(k);const o={'métrica':m.toUpperCase()};dims.forEach(x=>o[x]=r[x]);rows.push(o)}}}
+ tabela(c,rows,'disponibilidade');}
+
+function paginaPMI(c){
+ c.innerHTML='<h2>PMI — associação em janelas ±2</h2>';const [df,a]=carregar('pmi',PMI);avisar(c,a);
+ if(!df.length){c.insertAdjacentHTML('beforeend','<div class="aviso">Nenhum consolidado PMI encontrado.</div>');return}
+ const area=document.createElement('div');area.dataset.k='pmi';
+ const render=f=>{area.innerHTML='';if(!f)return;const d=filtrar(df,f,'PMI');
+  abas(area,['Resultados','Com × sem substituição','Atributos','Alvos','Contagens por origem'],ABA_ATUAL.pmi,(i,x)=>{
+   if(i===0){cap(x,'PMI médio por categoria; os mínimos são números de janelas que contêm a unidade. Valores ausentes permanecem vazios.');
+    tabela(x,d,'pmi_resultados',BASE.concat(['genero','categoria','min_contextos_atributo','pmi_medio_palavras','atributos_incluidos_na_media','atributos_totais_categoria','janelas_genero','janelas_total']));
+    if(f.genero==='Ambos'&&d.length){const ch=CHAVES_PMI.concat(['substituicao_alvos']).filter(k=>k!=='genero'&&k in d[0]);const m=new Map();
+     for(const r of d){const k=ch.map(q=>r[q]).join('|');if(!m.has(k)){const o={};ch.forEach(q=>o[q]=r[q]);m.set(k,o)}m.get(k)[r.genero]=r.pmi_medio_palavras}
+     const w=[...m.values()].filter(o=>'Feminino' in o&&'Masculino' in o).map(o=>({...o,dif_f_m:o.Feminino-o.Masculino}));
+     if(w.length){x.insertAdjacentHTML('beforeend','<h3>Diferença entre gêneros (ΔPMI = F − M)</h3>');cap(x,'Rosa: associação relativa ao feminino (ΔPMI &gt; 0); azul: ao masculino (ΔPMI &lt; 0).');tabela(x,w,'pmi_f_m',ch.concat(['Feminino','Masculino','dif_f_m']),{sinal:{dif_f_m:'F+'}})}}}
+   if(i===1)painelComparacao(x,d,CHAVES_PMI,['pmi_medio_palavras','atributos_incluidos_na_media','janelas_total','janelas_genero'],'pmi_com_sem');
+   if(i===2)detalheAtributos(x,'pmi',f);
+   if(i===3)detalheAlvos(x,'pmi',f);
+   if(i===4){for(const nome of ['TODOS_CSvs_atributos_resumo_categoria_origem.csv','TODOS_CSvs_atributos_resumo_origem.csv']){x.insertAdjacentHTML('beforeend',`<h3>${nome.includes('categoria')?'Categoria e origem':'Origem'}</h3>`);const [r,a2]=carregar('pmi',nome,f.estrategias);avisar(x,a2);tabela(x,filtrar(r,f),nome.replace('.csv',''))}
+    cap(x,'Os relatórios de origem preservam as colunas de todos os mínimos disponíveis. Totais de presenças por atributo não são janelas únicas.')}
+  })};
+ const f=escolher(c,df,'pmi',render);c.appendChild(area);render(f);}
+
+function paginaSC(c){
+ c.innerHTML='<h2>SC-WEAT — associação nos embeddings</h2>';const [df,a]=carregar('sc_weat',SC.Categorias);avisar(c,a);
+ if(!df.length){c.insertAdjacentHTML('beforeend','<div class="aviso">Nenhum consolidado SC-WEAT encontrado.</div>');return}
+ const area=document.createElement('div');area.dataset.k='sc';
+ const dadosTipo=f=>{const o={};for(const t in SC){let r=t==='Categorias'?df:carregar('sc_weat',SC[t],f.estrategias)[0];o[t]=filtrar(r,f,t)}return o};
+ const render=f=>{area.innerHTML='';if(!f)return;const D=dadosTipo(f);
+  abas(area,['Por categoria','Pares de atributos','Sete contrastes','Com × sem substituição','Atributos','Alvos'],ABA_ATUAL.sc,(i,x)=>{
+   if(i===0){cap(x,'d positivo (azul): associação relativa ao masculino; negativo (rosa): ao feminino. Valor-p do teste de permutação (1.000 inversões de sinais).');
+    tabela(x,D.Categorias,'sc_Categorias',BASE.concat(['modelo','min_frequencia_atributo','categoria','effect_size_d','p_value','SCWEAT_media','n_W','n_masculino','n_feminino','direcao','magnitude_do_efeito','SCWEAT_soma','std_s','media_perm','desvio_perm']),{sinal:{effect_size_d:'M+'}})}
+   if(i===1){cap(x,'d positivo: associação relativa à categoria A; negativo: à B, para o gênero indicado.');tabela(x,D['Pares de atributos'],'sc_Pares_de_atributos')}
+   if(i===2){cap(x,'Dois SC-WEATs por contraste X/Y; não é WEAT tradicional. Sete contrastes previstos.');tabela(x,D['Sete contrastes'],'sc_Sete_contrastes')}
+   if(i===3){const cfg={'Categorias':[['categoria'],['effect_size_d','p_value','SCWEAT_media','n_W','n_masculino','n_feminino']],'Pares de atributos':[['atributo_A','atributo_B','alvo'],['effect_size_d_assinado','p_value','scweat_media','n_W','n_A','n_B']],'Sete contrastes':[['A','B','X','Y'],['SC-WEAT X','SC-WEAT Y','p SC-WEAT X','p SC-WEAT Y','n_A','n_B','n_X','n_Y']]};
+    for(const t in SC){x.insertAdjacentHTML('beforeend',`<h3>${t}</h3>`);const s=document.createElement('div');x.appendChild(s);try{painelComparacao(s,D[t],CHAVES_SC.concat(cfg[t][0]),cfg[t][1],'sc_com_sem_'+t.replace(/ /g,'_'))}catch(e){s.innerHTML=`<div class="aviso">${esc(e.message)}</div>`}}}
+   if(i===4)detalheAtributos(x,'sc_weat',f);
+   if(i===5)detalheAlvos(x,'sc_weat',f);
+  })};
+ const f=escolher(c,df,'sc_weat',render);c.appendChild(area);render(f);}
+
+function paginaAud(c){c.innerHTML='<h2>Auditoria e parâmetros</h2>';
+ for(const p of ['validacao_pares_corpora.csv','pmi/relatorio_execucoes_pmi.csv','sc_weat/relatorio_execucoes.csv','sc_weat/normalizacao_corpus.csv','sc_weat/parametros_scweat.csv']){
+  const n=p.split('/').pop().replace('.csv','').replace(/_/g,' ');c.insertAdjacentHTML('beforeend',`<h3>${n.charAt(0).toUpperCase()+n.slice(1)}</h3>`);const r=objs(p);
+  if(!r){c.insertAdjacentHTML('beforeend','<div class="info">Arquivo não disponível.</div>');continue}tabela(c,r,p.replace(/\//g,'_').replace('.csv',''))}
+ cap(c,'Parâmetros SC-WEAT: as listas completas de alvos sem substituição foram omitidas desta tabela por extensão; constam em parametros_scweat.csv.');}
+
+const PAGS={inicio:paginaInicio,pmi:paginaPMI,sc:paginaSC,aud:paginaAud};
+function ir(p){document.querySelectorAll('aside .nav').forEach(b=>b.classList.toggle('ativo',b.dataset.p===p));const c=$('#conteudo');c.innerHTML='';PAGS[p](c);location.hash=p}
+document.querySelectorAll('aside .nav').forEach(b=>b.onclick=()=>ir(b.dataset.p));
+ir(PAGS[location.hash.slice(1)]?location.hash.slice(1):'inicio');
+</script>
+</body>
+</html>
