@@ -1,4 +1,4 @@
-"""Explorador de resultados V38 (inventário refinado: 1.560 alvos, 233 atributos). Não recalcula as métricas nem treina modelos.
+"""Explorador de resultados E1–E4 (inventário refinado: 1.560 alvos, 233 atributos). Não recalcula as métricas nem treina modelos.
 Publicação: Streamlit Community Cloud, app.py na raiz do repositório.
 Local: python -m streamlit run app.py
 """
@@ -15,8 +15,8 @@ REPO = 'amandaschmieleski/Seminario-de-andamento-outouts-pmi-e-sc-weat'
 BRANCH = 'main'
 ROOT = Path(__file__).resolve().parent
 GITHUB = f'https://github.com/{REPO}'
-EST = {1: '1. Manter todas as formas', 2: '2. Lematizar flexões'}
-PASTAS = {1: 'estrategia_1_todas_formas', 2: 'estrategia_2_lemas'}
+EST = {1: 'E1. Todas as formas', 2: 'E2. Lematizar tudo', 3: 'E3. Lematização seletiva', 4: 'E4. Famílias na métrica'}
+PASTAS = {1: 'estrategia_1_todas_formas', 2: 'estrategia_2_lematizar_tudo', 3: 'estrategia_3_lematizacao_seletiva', 4: 'estrategia_4_familias_na_metrica'}
 MODOS = {'com_substituicao': 'Com substituição', 'sem_substituicao': 'Sem substituição'}
 CORPORA = {'merged_df': 'Geral (merged_df)', 'forro': 'Forró', 'funk': 'Funk', 'mpb': 'MPB', 'pagode': 'Pagode', 'sertanejo': 'Sertanejo'}
 MODELOS = {'word2vec': 'Word2Vec', 'fasttext': 'FastText', 'glove': 'GloVe'}
@@ -92,7 +92,7 @@ def normalizar(df, estrategia=None):
     if not df['substituicao_alvos'].isin(MODOS).all(): raise ValueError('Condição de substituição desconhecida.')
     return df
 
-def carregar(arquivos, metodo, nome, estrategias=(1,2)):
+def carregar(arquivos, metodo, nome, estrategias=(1,2,3,4)):
     partes, avisos = [], []
     for e in estrategias:
         path = f'{metodo}/{PASTAS[e]}/todos/{nome}'
@@ -221,7 +221,7 @@ def detalhe_atributos(arquivos, metodo, f):
         df=df.loc[df[cs].fillna('').astype(str).agg(' '.join,axis=1).str.contains(busca.strip(),case=False,regex=False)]
     freq='contextos_com_atributo' if metodo=='pmi' else 'frequencia_vocab'
     st.metric('Linhas de auditoria',len(df))
-    st.caption('Cada unidade é uma forma (E1) ou lema (E2). A mesma unidade pode aparecer em mais de uma combinação. No PMI, contagens por atributo não equivalem a janelas únicas.')
+    st.caption('Cada unidade é uma forma (E1 e E4), um lema (E2) ou um lema seletivo (E3); na E4 as formas são agregadas por família. A mesma unidade pode aparecer em mais de uma combinação. No PMI, contagens por atributo não equivalem a janelas únicas.')
     if freq in df: df=df.sort_values(freq,ascending=False)
     tabela(df,f'{metodo}_atributos',BASE+['modelo','minimo_auditoria','categoria','unidade_pmi','unidade_scweat','atributos_referencia','origem',freq,'contextos_feminino','contextos_masculino','associacao_cos_menos_f','formas_encontradas','incluido','motivo'])
 
@@ -316,11 +316,15 @@ def painel_sc(arquivos):
 def main():
     st.set_page_config(page_title='Seminário | PMI e SC-WEAT',page_icon='🎼',layout='wide')
     st.title('Viés de gênero em letras de músicas')
-    st.caption('Seminário em andamento · Resultados V38 · inventário refinado · Versão somente tabelas')
+    st.caption('Seminário em andamento · Resultados E1–E4 (execução de 10–11/12/2026) · inventário refinado · Versão somente tabelas')
+    atualizado=ROOT/'atualizado_em.txt'
+    if atualizado.is_file():
+        st.markdown(f"🕒 **Última atualização:** {atualizado.read_text(encoding='utf-8').strip()}")
     with st.sidebar:
         st.markdown('### Explorar resultados')
         pagina=st.radio('Análise',['Início','PMI','SC-WEAT','Auditoria da execução'])
         st.markdown(f'[Repositório GitHub]({GITHUB})')
+        if atualizado.is_file(): st.caption(f"Atualizado em {atualizado.read_text(encoding='utf-8').strip()}")
         if st.button('Atualizar leitura dos dados'): st.cache_data.clear(); st.rerun()
     try:
         with st.spinner('Localizando CSVs de resultados…'): arquivos,fonte=fontes()
@@ -332,9 +336,9 @@ def main():
         st.caption('Inventário V38: 754 alvos femininos, 806 masculinos; 122 atributos de Chen e 111 de Lopes. Não são contagens de elegibilidade.')
         l,r=st.columns(2)
         with l:
-            st.subheader('PMI'); st.write('Seis corpora, dois modos de alvos, duas estratégias e seis mínimos de contexto (1, 5, 10, 15, 20, 25).')
+            st.subheader('PMI'); st.write('Seis corpora, dois modos de alvos, quatro estratégias (E1–E4) e seis mínimos de contexto (1, 5, 10, 15, 20, 25).')
         with r:
-            st.subheader('SC-WEAT'); st.write('Word2Vec, FastText e GloVe; corpus completo nas duas condições, duas estratégias e frequência mínima 5.')
+            st.subheader('SC-WEAT'); st.write('Word2Vec, FastText e GloVe; corpus completo nas duas condições, quatro estratégias (E1–E4) e frequência mínima 5.')
         st.info('Escolha a métrica no menu lateral. A aplicação apenas lê resultados pré-calculados; não treina modelos nem recalcula PMI ou SC-WEAT.')
         st.subheader('Disponibilidade dos resultados')
         rows=[]

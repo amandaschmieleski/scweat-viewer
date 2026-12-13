@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Gera output/index.html (página autônoma, somente tabelas) a partir dos CSVs
-produzidos por PMI_SCWEAT_07_dezembro.py em ../claude_PMI_SCWEAT.
+produzidos por PMI_SCWEAT_07_dezembro.py em ../resultados_PMI_SCWEAT_07_dezembro.
 Não recalcula PMI nem SC-WEAT: apenas lê e embute os resultados.
 Uso: python gerar_pagina.py
 """
@@ -10,7 +10,7 @@ import math
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
-RAIZ = AQUI.parent.parent / "claude_PMI_SCWEAT"
+RAIZ = AQUI.parent.parent / "resultados_PMI_SCWEAT_07_dezembro"
 PASTAS = {1: "estrategia_1_todas_formas", 2: "estrategia_2_lemas"}
 
 ARQS = ["validacao_pares_corpora.csv", "pmi/alvos_detalhe_pmi.csv", "pmi/relatorio_execucoes_pmi.csv",

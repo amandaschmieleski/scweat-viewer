@@ -20,5 +20,7 @@
 
 # 6) Exceções: arquivos temporários/pesados mesmo sendo .txt/.csv
 #    _glove_work contém corpus tokenizado e vetores GloVe (~90 MB cada; GitHub limita a 100 MB)
-claude_PMI_SCWEAT/sc_weat/_glove_work/
+resultados_PMI_SCWEAT_07_dezembro/sc_weat/_glove_work/
+resultados_PMI_SCWEAT_E1_E4/sc_weat/_glove_work/
+metadados_musicbrainz/*.jsonl
 __pycache__/
